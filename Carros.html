@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carros</title>
+</head>
+<body>
+    <h1 style=text-align:center;>Escolha um tipo de carro!</h1>
+
+    <form style=text-align:center;>
+        <input type="radio" class="Carros" name="car" value="H"> Hipercarros <br>
+        <input type="radio" class="Carros" name="car" value="S"> Supercarros<br>
+        <input type="radio" class="Carros" name="car" value="C"> Carros comuns<br>
+        <button type="button" onclick="Redirect()">Escolher</button>
+        <script>
+
+            function Redirect() {
+                const radios = document.getElementsByClassName('Carros')
+                let selecionado = null;
+                for (radio of radios){
+                    if(radio.checked){
+                        selecionado = radio.value;
+                    }
+                }
+                if (selecionado == null){
+                    alert("Selecione uma opção!")
+                }
+                const urls = {
+                    'H': 'hipercarros.html',
+                    'S': 'https://tse2.mm.bing.net/th/id/OIP.4zU_qJm3JCKA78favAqo9QHaEL?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3',
+                    'C': 'https://th.bing.com/th/id/R.1736a74dcdb79d9f0402c2043a8390c2?rik=7aSu7z%2fsktfZuw&pid=ImgRaw&r=0'
+                };
+                if (selecionado != null)
+                    location.href = urls [selecionado]
+            }
+        </script>
+ 
+    </form>
+</body>
+</html>
